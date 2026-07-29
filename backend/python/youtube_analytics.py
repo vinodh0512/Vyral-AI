@@ -1,7 +1,6 @@
 import requests
 import json
 import argparse
-import sys
 
 API_KEY = "AIzaSyDEe2lyIL_VRkjwtw8_42LypIUcJ86exFo"
 
@@ -16,8 +15,7 @@ def get_channel_id_from_handle(handle):
         
         if "items" in data and len(data["items"]) > 0:
             return data["items"][0]["snippet"]["channelId"]
-    except Exception as e:
-        # print(f"Error resolving handle: {e}", file=sys.stderr)
+    except Exception:
         pass
     return None
 
@@ -87,8 +85,7 @@ def get_stats_via_api(channel_identifier):
                                 "publishedAt": v["snippet"]["publishedAt"],
                                 "thumbnail": v["snippet"]["thumbnails"].get("medium", v["snippet"]["thumbnails"]["default"])["url"]
                             })
-            except Exception as e:
-                # print(f"Error fetching videos: {e}", file=sys.stderr)
+            except Exception:
                 pass # Fail silently on videos if robust stats needed for channel only
 
             # Construct the summary format expected by your frontend
